@@ -1,51 +1,62 @@
-# ShaderServant KCES2対応パッチ（SSP）
+# シェーダーサーバント KCES2対応パッチ（SSP）  
+ShaderServant KCES2 Patch v1.1.0
 
-KCES2 で衣装の材質を調整し、COM3D2.5・CRC3D3 と公式連携できます。
+KISS Character Edit System 2（KCES2）で、シェーダーサーバントを利用した材質編集やNPR衣装の作成・使用を可能にする非公式パッチです。  
+作成した衣装をCOM3D2.5およびCRC3D3へ連携できます。
 
-[![最新版](https://img.shields.io/github/v/release/aqbdegozai/ShaderServant-KCES2-Patch.svg?label=Latest)](https://github.com/aqbdegozai/ShaderServant-KCES2-Patch/releases/latest) [![累計DL](https://img.shields.io/github/downloads/aqbdegozai/ShaderServant-KCES2-Patch/total.svg?label=%E7%B4%AF%E8%A8%88DL&color=007ec6)](https://github.com/aqbdegozai/ShaderServant-KCES2-Patch/releases)
+## 対応ソフト
 
-**必要な環境・ファイル**　Windows 版 KCES2 と各導入先の BepInEx 5、[ShaderServant](https://github.com/krypto5863/COM3D2.ShaderServant) の正規配布ファイル `nprshaders`（別途必要）
+- KISS Character Edit System 2（KCES2）
+- カスタムオーダーメイド3D2.5（COM3D2.5）
+- カスタムロマンスシティ3D3（CRC3D3）
 
-[![最新版をダウンロード](https://img.shields.io/badge/最新版をダウンロード-238636?style=for-the-badge)](https://github.com/aqbdegozai/ShaderServant-KCES2-Patch/releases/latest)　[更新履歴](https://github.com/aqbdegozai/ShaderServant-KCES2-Patch/releases)
+## 主な機能
 
-## 導入方法
+- NPRシェーダーによる材質編集
+- テクスチャの変更・調整
+- 光沢、反射、発光、陰影の調整
+- NPR衣装MODの作成・出力
+- NPR衣装のエディット画面への登録
+- COM3D2.5およびCRC3D3への衣装連携
+- CRC3D3の場所別衣装管理
+- 旧NPR材質の互換処理
 
-配布ページの **Assets** から `SSP-v…zip` をダウンロードしてください。
+## v1.1.0の主な変更点
+- 旧NPR肌の影が白くなる問題を修正
+- 衣装のめくれ、はだけ等の状態変化への対応を改善
 
-1. ゲームを終了します。Sybaris に `COM3D2.NPRShader.Plugin` がある場合は、その DLL をゲームフォルダー外に退避してください。
-2. KCES2 フォルダーに `ShaderServantPacks/nprshaders` を配置します。インストーラーが配置を確認します。
-3. ダウンロードした ZIP を展開し、`Install.cmd` を実行します。連携するゲームを選択します。両方を選択でき、未選択なら KCES2 単体で導入します。
+## 必須環境
 
-## 操作方法
+- Windows版KCES2
+- KCES2および連携するゲームにBepInEx 5
+- ShaderServantの正規配布ファイル nprshaders
 
-| 環境 | 開き方・操作 |
-|---|---|
-| KCES2 | F9 または「材質編集」 |
-| COM3D2.5 | F9 または公式ショートカットバーの SSP アイコン |
-| CRC3D3 | F9 → モデル選択 → 衣装を選択。マップ上で材質をプレビューできます。 |
+ShaderServant本体は同梱していません。
 
-- COM3D2.5 の公式連携は「NEW EDIT MODE」から KCES2 に進み、衣装を着用・調整して公式の「完了」で戻ります。
-- CRC3D3 ではゲームから KCES2 を開き、対象キャラの材質を調整して公式の「完了」で戻ります。
-- COM3D2.5 の配置モデルは「配置モデル・背景」→「モデル選択」から選び、必要に応じて「対象を更新」を押します。
-- 項目横の R で画像や数値を戻せます。シェーダー選択の「デフォルト」で元の材質に戻します。
+ShaderServant 配布元（krypto5863氏）  
+https://github.com/krypto5863/COM3D2.ShaderServant
 
-## 設定と保存先
+## インストール
 
-COM3D2.5 は `BepInEx/config/local.com3d25.shaderservantbridge.cfg` をゲーム終了後に編集します。`[UI]` の初期値は `Hotkey = F9`、`RequireControl = false`、`RequireAlt = false` です。
+1. KCES2のフォルダー内に ShaderServantPacks フォルダーを用意し、nprshaders を配置します。
+2. SSP-v1.1.0.zip を展開し、Install.cmd を実行します。
 
-`[Compatibility]` の `LocalNprMaterials` は旧 NPR 材質の自動適用、`GuardLegacyNprTextures` は旧 NPR の読み込みエラー回避です。各設定は `false` で停止します。
+CRC3D3との連携を利用する場合は、KCES2とCRC3D3を一緒に更新してください。  
+詳しい手順や競合対策は、SSP本体に同梱のREADMEをご覧ください。
 
-KCES2 は `BepInEx/config/local.kces2.materialeditor.cfg` の `[Window]` に位置と倍率を保存します。
+## 起動方法
 
-| 内容 | ゲームフォルダーからの相対パス |
-|---|---|
-| 材質・環境設定 | `SS_MOD/SS_etc` |
-| 衣装 MOD・配置アイテム MOD（2.5） | `SS_MOD` |
-| TEX ライブラリー | `SS_MOD/SS_TEX` |
-| 導入時のバックアップ | `SS_MOD/SS_etc/SSP_Backups` |
+F9キーで材質エディターを呼び出します。
 
-[ShaderServant](https://github.com/krypto5863/COM3D2.ShaderServant) 制作 krypto5863 氏
+## テスト衣装
 
----
+動作確認および材質表現の参考として、NPRテスト衣装4着を別途配布します。  
+SSP-TestCostumes-v1.1.0.zip をご利用ください。
 
-[aqbdegozai のプラグイン一覧](https://github.com/aqbdegozai/COM3D2_5_StudioAssist/blob/main/PLUGINS.md)
+## 注意事項
+
+- 非公式パッチです。すべてのMODとの互換性を保証するものではありません。
+- 公式シェーダーとNPRシェーダーの仕様差により、透過や陰影の表現が異なる場合があります。半透明の衣装では、一部が白く見えることがあります。
+- CRC3D3では編集画面での場所別切り替えと個別保存を確認しています。ゲーム進行中の自動着替えは全シーンでの確認が済んでいません。
+- 旧版の共通衣装記録は通常枠として扱います。必要に応じて場所別の衣装を再設定してください。
+- 各ゲームのアップデートにより動作しなくなる場合があります。
